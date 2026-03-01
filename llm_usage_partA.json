@@ -1,0 +1,121 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part A",
+    "submission_date": "2025-03-01"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-01",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Understanding the exam requirements and JSON submission format",
+      "prompt": "give me this part to submit in github repo",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Helped me understand what fields are needed and what the JSON structure should look like before I could fill it in.",
+      "student_verification": "Cross-checked the required fields against the exam PDF to make sure nothing was missing.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-01",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Getting help selecting an appropriate research paper for Part A",
+      "prompt": "Help me to choose best and unique paper",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude suggested multiple paper options across SVM, GMM, and Time Series topics with justifications for each. This helped me narrow down my choice based on uniqueness, reproducibility, and theoretical strength.",
+      "student_verification": "I looked up the papers independently and confirmed that Fast Global Alignment Kernels is from ICML 2011 and meets all the constraints given in the exam.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 3,
+      "date": "2025-03-01",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Getting exact paper details to fill in the Google Form",
+      "prompt": "I want all these details filled for option 1",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude provided the exact paper title, author name, conference name, year, and a link to the official ICML paper, saving time in searching for these details.",
+      "student_verification": "Verified the paper title and author (Marco Cuturi, ICML 2011) by searching on Google Scholar and the ICML proceedings website.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 4,
+      "date": "2025-03-01",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Humanizing the paper selection justification text",
+      "prompt": "I chose this paper because it introduces a genuinely novel methodological contribution — reformulating Dynamic Time Warping (DTW) as a positive-definite kernel for use in kernel-based classifiers like SVMs. The paper sits at a unique intersection of time series analysis and kernel methods, which directly aligns with the course themes. It is from ICML 2011, an A* conference, and its core ideas are mathematically rigorous yet reproducible using publicly available datasets such as the UCR Time Series Archive without requiring any special hardware or restricted data. The paper is not a survey, not purely empirical, and not based on deep learning — making it a strong and compliant choice.\n\nmake it humanized",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude rephrased the justification text to sound more natural and student-like. I used this as a base and will further edit it in my own words before submission.",
+      "student_verification": "Read through the rewritten version and edited parts that did not reflect my own understanding or voice.",
+      "confidence_level": 3
+    },
+    {
+      "interaction_id": 5,
+      "date": "2025-03-01",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Generating the final LLM usage JSON file for GitHub submission",
+      "prompt": "give me this part to submit in github repo [with name: Abhay Pratap Rana, roll: 230055, date: 1 march]",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude generated the complete JSON file with all required fields including student metadata, interaction log, top 5 prompts, and student declaration.",
+      "student_verification": "Reviewed all fields in the JSON to ensure they accurately reflect my actual interactions and that nothing is fabricated or missing.",
+      "confidence_level": 5
+    }
+  ],
+
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 2,
+      "prompt": "Help me to choose best and unique paper",
+      "why_important": "This was the most impactful interaction because it directly led to my paper selection. Claude provided structured reasoning about uniqueness, reproducibility, and theoretical depth — factors I had not fully considered on my own. The recommendation of Fast Global Alignment Kernels opened a direction I would not have found quickly on my own."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 3,
+      "prompt": "I want all these details filled for option 1",
+      "why_important": "This prompt helped me get the exact metadata needed for the Google Form submission — title, authors, conference, year, and link — accurately and quickly. It saved time and reduced the chance of entering incorrect details."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 4,
+      "prompt": "make it humanized",
+      "why_important": "This helped me think about how to articulate my reasoning for the paper selection in a more reflective and genuine way, rather than just listing compliance checkboxes. It pushed me to think about what actually drew me to the paper."
+    },
+    {
+      "rank": 4,
+      "interaction_id": 1,
+      "prompt": "give me this part to submit in github repo",
+      "why_important": "Understanding the JSON structure upfront was essential so I could plan what information to track during my LLM interactions. This set the foundation for honest and complete disclosure."
+    },
+    {
+      "rank": 5,
+      "interaction_id": 5,
+      "prompt": "give me this part to submit in github repo [with name: Abhay Pratap Rana, roll: 230055, date: 1 march]",
+      "why_important": "Generating the final JSON ensured that all fields are correctly structured and valid, reducing the risk of formatting errors that could lead to submission penalties."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for Part A.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-01"
+  }
+}
