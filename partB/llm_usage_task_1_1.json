@@ -1,0 +1,85 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "task": "Task 1.1 — Core Contribution",
+    "submission_date": "2025-03-06"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-02",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Getting clarity on the DP recursion formula after reading the paper",
+      "prompt": "I'm reading the Cuturi 2011 GAK paper. In Section 3.1 equation 1, the recursion is S(i,j) = (S(i-1,j) + S(i,j-1) + S(i-1,j-1)) * kappa(xi, yj). I get the DTW version with min, but why does replacing min with sum and using multiplication give us a sum over all alignments? Can you break it down?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude explained the algebraic identity — the sum distributes over the three predecessors, so each path through the DP grid accumulates a product of kappa values, and the final cell sums all such products. This matched what I read in the paper but made the intuition clearer.",
+      "student_verification": "I had already worked through the recursion on paper for a 3x3 example before asking. Claude's answer confirmed my manual calculation was correct.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-02",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Verifying exact section/equation references from the paper for my writeup",
+      "prompt": "For my step-by-step writeup of the GAK algorithm, I need to cite specific sections. Can you confirm: is the alignment set A(n,m) defined in Section 2? And is Proposition 1 about positive definiteness in Section 3.1?",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Confirmed the exact locations — Section 2 for notation and alignments, Section 3.1 for Definition 1 and Proposition 1, Section 4 for TGA kernel. Saved me time flipping through the PDF repeatedly.",
+      "student_verification": "Cross-checked each reference by going back to the paper PDF. All matched.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 3,
+      "date": "2025-03-02",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Help structuring the LaTeX math in markdown cells",
+      "prompt": "How do I write the product notation and alignment set notation in Jupyter markdown? I want to show the GAK formula with product over alignment path",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude showed me the LaTeX syntax for the GAK equation with \\prod, \\sum, \\mathcal{A}, \\pi notation. I was struggling with getting the subscripts right in Jupyter markdown.",
+      "student_verification": "Rendered the cells in Jupyter to make sure all formulas display correctly.",
+      "confidence_level": 5
+    }
+  ],
+
+  "top_3_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "Why does replacing min with sum and using multiplication give us a sum over all alignments?",
+      "why_important": "This was the key conceptual question. I understood the DTW recursion from class but needed help connecting the algebraic trick to the 'sum over all alignments' interpretation. Once this clicked, writing the rest of the steps was straightforward."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "Can you confirm the section/equation references from the paper?",
+      "why_important": "Accurate citations matter for the writeup. I had read the paper but sections blend together — having quick confirmation saved time."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 3,
+      "prompt": "How do I write the product notation in Jupyter markdown?",
+      "why_important": "LaTeX formatting is not my strength. Getting the math to render properly was necessary for a clear presentation."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I read the full paper and understood the algorithm before writing this notebook. LLM was used only to clarify one specific point in the recursion and for formatting help. The 7-step breakdown and the summary sentence are my own interpretation.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-06"
+  }
+}

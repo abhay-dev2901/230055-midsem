@@ -1,0 +1,72 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "task": "Task 1.3 — Baseline Comparison",
+    "submission_date": "2025-03-06"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "ChatGPT",
+      "model": "GPT-4o",
+      "provider": "OpenAI"
+    },
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-03",
+      "tool_name": "ChatGPT",
+      "model": "GPT-4o",
+      "purpose": "Understanding why DTW distance is not conditionally negative definite",
+      "prompt": "I know exp(-gamma*d) is PD when d is conditionally negative definite. DTW is not a metric because it violates triangle inequality. But does violating triangle inequality automatically mean it's not CND? Can you explain the connection?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "ChatGPT explained that the min operation in DTW is what breaks CND — it's not just about triangle inequality. The min over paths creates a non-smooth landscape that doesn't correspond to distances in any Hilbert space. I used this understanding but wrote it in simpler terms in my notebook.",
+      "student_verification": "I already knew DTW is not a metric from the time series lecture. The CND connection was new — I verified it by checking Schoenberg's theorem in the kernel methods textbook.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-03",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Getting info on when DTW might outperform GAK",
+      "prompt": "The task asks for one scenario where DTW might still be better than GAK. From what I've read, 1-NN DTW is very competitive. Is that a good example?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude confirmed that 1-NN DTW doesn't need a PD kernel so the theoretical advantage of GAK doesn't apply there. Also mentioned small datasets and clean data as scenarios favoring DTW's simplicity.",
+      "student_verification": "I remembered from our class discussion that 1-NN DTW is still one of the strongest baselines on UCR datasets. This matches what the paper itself acknowledges in the experiments section.",
+      "confidence_level": 4
+    }
+  ],
+
+  "top_3_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "Does violating triangle inequality automatically mean DTW is not conditionally negative definite?",
+      "why_important": "This was the key theoretical point for the comparison. Understanding why DTW fundamentally cannot be a kernel (not just empirically) was necessary to explain the paper's motivation properly."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "Is 1-NN DTW being competitive a good example of when DTW beats GAK?",
+      "why_important": "Needed a balanced analysis. Showing awareness that DTW has legitimate strengths makes the comparison more credible."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I wrote the entire baseline comparison from my understanding of DTW (covered in class) and the GAK paper. LLM was used to clarify one specific theoretical point about conditional negative definiteness and to validate my choice of scenario for DTW's advantage.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-06"
+  }
+}

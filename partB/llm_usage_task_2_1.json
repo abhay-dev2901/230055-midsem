@@ -1,0 +1,85 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "task": "Task 2.1 — Dataset Selection",
+    "submission_date": "2025-03-06"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-03",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Deciding which toy dataset to use",
+      "prompt": "I need a synthetic time-series dataset for testing GAK. Options are sine vs cosine, chirp signals, or using sklearn make_classification. Which would best showcase the alignment kernel's strengths?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude suggested sine vs cosine because the phase difference makes alignment-based methods naturally relevant. Also recommended adding variable lengths and noise to make it non-trivial.",
+      "student_verification": "Made sense to me — sine and cosine differ mainly in phase, so you need alignment to match them correctly. I chose the noise level (0.5) myself after experimenting.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-03",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the data generation code",
+      "prompt": "Help me write a function to generate variable-length sine and cosine time series with random frequency, phase, amplitude perturbations and Gaussian noise. Should return list of arrays and labels.",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude provided the basic structure using np.linspace and np.sin/cos with random perturbations. I modified it to add the noise_std parameter and shuffle the dataset.",
+      "student_verification": "Tested the function by plotting several samples and checking that the two classes look visibly different but with overlap due to noise.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 3,
+      "date": "2025-03-03",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing z-normalization and pickle saving code",
+      "prompt": "Write a z-normalization function for time series and code to save the dataset using pickle so other notebooks can load it",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote the z_normalize function with a check for zero std, and the pickle dump/load pattern. Straightforward utility code.",
+      "student_verification": "Verified normalization by printing mean and std of normalized samples (should be ~0 and ~1).",
+      "confidence_level": 5
+    }
+  ],
+
+  "top_3_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 2,
+      "prompt": "Help me write a function to generate variable-length sine and cosine time series",
+      "why_important": "This was the core data generation code. I knew what I wanted but writing it cleanly with all the random perturbations was tedious. LLM helped me get a working version quickly."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 1,
+      "prompt": "Which toy dataset would best showcase the alignment kernel's strengths?",
+      "why_important": "Choosing the right dataset matters for the whole project. The sine vs cosine suggestion with variable lengths was a good fit."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 3,
+      "prompt": "Write z-normalization and pickle saving code",
+      "why_important": "Boilerplate code that I didn't want to waste time on. Standard preprocessing."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I decided on the dataset requirements (variable length, noisy, two classes) based on my understanding of what GAK needs. LLM helped write the generation code and utility functions. I tuned the noise level myself through experimentation.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-06"
+  }
+}

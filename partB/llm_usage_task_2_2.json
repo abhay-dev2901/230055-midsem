@@ -1,0 +1,126 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "task": "Task 2.2 — Reproduce One Contribution",
+    "submission_date": "2025-03-06"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    },
+    {
+      "tool_name": "ChatGPT",
+      "model": "GPT-4o",
+      "provider": "OpenAI"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-04",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the GAK dynamic programming implementation",
+      "prompt": "I understand the GAK recursion from reading the paper: S(i,j) = (S(i-1,j) + S(i,j-1) + S(i-1,j-1)) * kappa(xi, yj) with S(0,0)=1. Can you help me write this in Python with numpy? Two 1D sequences as input, Gaussian kernel as kappa",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote the gak() function with the DP loop and local_kernel() function. I understood the algorithm from the paper but translating the math to code with correct indexing (1-indexed math vs 0-indexed Python) was where I needed help.",
+      "student_verification": "Tested on two identical sequences (should give high value), two random sequences (should give lower value), and manually traced through a 3x3 example to verify the DP table values matched my hand calculation.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-04",
+      "tool_name": "ChatGPT",
+      "model": "GPT-4o",
+      "purpose": "Debugging — GAK values were overflowing to inf",
+      "prompt": "My GAK function returns inf for sequences of length 50. The values in the DP table keep growing. Is this expected? Here's my code: [pasted function]",
+      "llm_response_used": "Yes",
+      "how_it_helped": "ChatGPT explained that GAK values grow exponentially with sequence length because we sum three terms at each step. The fix is kernel normalization: k_hat(x,y) = k(x,y) / sqrt(k(x,x) * k(y,y)). This was in the paper (Section 5) but I had missed it.",
+      "student_verification": "Went back to Section 5 and found the normalization recommendation. Implemented it and verified values are now in [0,1].",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 3,
+      "date": "2025-03-04",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the kernel matrix computation with symmetry optimization",
+      "prompt": "I need to compute the NxN kernel matrix for 200 sequences. Can you write the loop that exploits symmetry K[i,j] = K[j,i] and also the normalization function?",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote the compute_kernel_matrix() and normalize_kernel() functions. The symmetry trick was suggested by Claude — I was originally computing all N*N pairs.",
+      "student_verification": "Verified symmetry by checking K[5,10] == K[10,5] for several random pairs. Also checked that diagonal of normalized matrix is all 1.0.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 4,
+      "date": "2025-03-04",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Help with sklearn precomputed kernel SVM",
+      "prompt": "How to use SVC with kernel='precomputed'? I have the full 200x200 kernel matrix. How do I split it into train and test correctly? I tried K[test_idx][:, test_idx] for test but getting bad results",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude corrected my mistake — for test, I need K[test_idx][:, train_idx] (test rows, train columns), not K[test_idx][:, test_idx]. This is because SVM compares test samples against training support vectors.",
+      "student_verification": "Checked the sklearn docs for SVC precomputed kernel. The documentation confirms: 'For kernel=\"precomputed\", the expected shape of X is (n_samples_test, n_samples_train)'.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 5,
+      "date": "2025-03-04",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the markdown explanations after each code block",
+      "prompt": "For each code block in my notebook I need a short markdown cell explaining what it computes and which equation from the paper it corresponds to. Can you help me write these for the 6 code blocks I have?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude drafted explanations for each block. I edited them to match my own understanding and added the specific section/equation references from the paper myself since I had already read those sections.",
+      "student_verification": "Re-read each explanation to make sure it accurately describes what MY code does, not some generic description.",
+      "confidence_level": 4
+    }
+  ],
+
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "Help me write the GAK DP implementation in Python",
+      "why_important": "This is the core contribution reproduction. I understood the algorithm from the paper but needed help translating math notation to correct Python code with proper indexing."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "My GAK function returns inf for sequences of length 50",
+      "why_important": "This bug was blocking all experiments. I couldn't figure out the overflow issue on my own — the normalization fix was critical."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 4,
+      "prompt": "How to split a precomputed kernel matrix for train/test in sklearn?",
+      "why_important": "The indexing for precomputed kernels is tricky and non-obvious. Getting this wrong gave completely wrong accuracy numbers."
+    },
+    {
+      "rank": 4,
+      "interaction_id": 3,
+      "prompt": "Write kernel matrix computation with symmetry optimization",
+      "why_important": "Without the symmetry trick, computation would take twice as long. The code structure was also cleaner with Claude's help."
+    },
+    {
+      "rank": 5,
+      "interaction_id": 5,
+      "prompt": "Help writing markdown explanations for each code block",
+      "why_important": "Connecting code to paper equations is important for the notebook but writing these repetitively is tedious. I edited the drafts to add my own voice."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I read and understood the GAK algorithm from the paper before writing any code. The algorithmic understanding is mine — LLM helped translate it to working Python code, debug the overflow issue, and handle sklearn API details. I verified all code by testing edge cases and checking against the paper.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-06"
+  }
+}

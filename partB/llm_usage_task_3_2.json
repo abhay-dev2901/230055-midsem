@@ -1,0 +1,114 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "task": "Task 3.2 — Failure Mode",
+    "submission_date": "2025-03-06"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "ChatGPT",
+      "model": "GPT-4o",
+      "provider": "OpenAI"
+    },
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-05",
+      "tool_name": "ChatGPT",
+      "model": "GPT-4o",
+      "purpose": "Designing a failure scenario",
+      "prompt": "I need to construct a scenario where GAK fails. What combination of data properties would break it? I was thinking very noisy data",
+      "llm_response_used": "Partially",
+      "how_it_helped": "ChatGPT suggested combining heavy noise WITH extreme length differences. Just noise alone might not be enough — the length mismatch causes the alignment to become meaningless because short sequences get stretched to match long ones.",
+      "student_verification": "Makes intuitive sense — aligning 15 time steps to 150 time steps means each point in the short series maps to ~10 points in the long one. That's clearly not meaningful alignment.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-05",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the failure dataset generation and kernel computation code",
+      "prompt": "Modify my dataset generation function to create a failure case: noise_std=1.5, lengths from 15 to 150, 80 samples per class. Then compute GAK kernel matrix on this dataset. Reuse my existing gak() and normalize_kernel() functions",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude adapted my existing code with the new parameters. Most of it was copy-paste from task 2.2 with different hyperparameters.",
+      "student_verification": "Plotted the generated data to visually confirm that the signal is indeed drowned in noise and lengths vary dramatically.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 3,
+      "date": "2025-03-05",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the visualization code for failure analysis",
+      "prompt": "Write plots for: (1) noisy dataset samples, (2) kernel heatmap showing degraded structure, (3) confusion matrix and kernel value distribution histogram comparing within-class vs between-class",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote all the visualization code. The histogram comparing within-class vs between-class kernel values was a nice touch — it clearly shows the overlap that causes classification failure.",
+      "student_verification": "All plots look correct and tell the right story.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 4,
+      "date": "2025-03-06",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Implementing the proposed fix (smoothing)",
+      "prompt": "I want to try smoothing the noisy time series before computing GAK. Write a moving average function and recompute the kernel matrix on the smoothed data",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote the moving_average() function using np.convolve and the code to recompute the kernel. The improvement was small (48% to 52%) which makes sense since the noise is extreme.",
+      "student_verification": "Tried different window sizes (3, 5, 7) myself. Window=5 gave the best result. Also noted that smoothing alone can't fully fix a 10:1 length ratio problem.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 5,
+      "date": "2025-03-06",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the explanation of why GAK fails",
+      "prompt": "Help me explain why GAK fails with heavy noise + extreme length variation. I want to cover 3 reasons: noise in local kernel, meaningless many-to-one alignment, and alignment count explosion",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude structured the three reasons clearly. I edited the third point (alignment count explosion) because I realized the number of alignments grows combinatorially with the length difference, which is a stronger argument than what Claude initially wrote.",
+      "student_verification": "Each reason is backed by either experimental evidence (histograms, accuracy numbers) or theoretical reasoning from the paper.",
+      "confidence_level": 4
+    }
+  ],
+
+  "top_3_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "What combination of data properties would break GAK?",
+      "why_important": "Designing a good failure case requires understanding the method's weaknesses. Combining noise + length variation was more effective than either alone."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 5,
+      "prompt": "Help me explain why GAK fails with heavy noise + extreme length variation",
+      "why_important": "The explanation needs to connect the empirical failure to theoretical properties of the method. LLM helped structure the three reasons clearly."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 4,
+      "prompt": "Implement moving average smoothing as a fix",
+      "why_important": "Proposing a concrete fix shows deeper understanding. The modest improvement also demonstrates that the failure mode is fundamental, not easily patched."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I came up with the idea of using noisy data as a failure case from my intuition about signal-to-noise ratio. LLM helped combine it with extreme length variation for a more convincing scenario, and wrote the code for data generation, kernel computation, visualizations, and the smoothing fix. The failure analysis reasoning is my own with LLM help in structuring it clearly.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-06"
+  }
+}

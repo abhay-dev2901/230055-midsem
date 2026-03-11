@@ -1,0 +1,102 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "task": "Task 2.3 — Result and Comparison",
+    "submission_date": "2025-03-06"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    },
+    {
+      "tool_name": "ChatGPT",
+      "model": "GPT-4o",
+      "provider": "OpenAI"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-04",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing DTW distance function from scratch",
+      "prompt": "I know the DTW recursion D(i,j) = cost + min(D(i-1,j), D(i,j-1), D(i-1,j-1)) from class. Can you help me code it? I keep getting index errors with boundary initialization",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote a clean DTW function with proper boundary conditions — D initialized to inf everywhere, D[0,0]=0. My mistake was initializing D[0,:] and D[:,0] to 0 instead of inf.",
+      "student_verification": "Tested DTW(x,x)=0 for several sequences and compared DTW distances with what I'd expect from visual inspection of the time series.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-04",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the Euclidean baseline with padding",
+      "prompt": "For the Euclidean baseline, I need to pad variable-length sequences to the same length. Should I pad with zeros or truncate? Write the padding function and SVM with RBF kernel",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote the pad_series function and the RBF SVM training code. Suggested zero-padding which is simplest.",
+      "student_verification": "This is standard sklearn usage — nothing to verify beyond running it and checking the output.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 3,
+      "date": "2025-03-05",
+      "tool_name": "ChatGPT",
+      "model": "GPT-4o",
+      "purpose": "Making the kernel heatmap and confusion matrix plots look professional",
+      "prompt": "I need to plot: (1) kernel matrix heatmaps for GAK and DTW side by side with class boundary lines (2) confusion matrices for all 3 methods in a row (3) bar chart comparing accuracies. Can you write the matplotlib code?",
+      "llm_response_used": "Yes",
+      "how_it_helped": "ChatGPT wrote the visualization code with subplots, colorbars, heatmaps using seaborn, and the bar chart with accuracy labels. Plotting code is boilerplate that I don't want to spend time on.",
+      "student_verification": "Checked all plots visually to make sure labels, titles, and color scales are correct. Adjusted figure sizes to look good.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 4,
+      "date": "2025-03-05",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the 3-5 sentence analysis comparing methods",
+      "prompt": "Can you review my results and help me write the analysis? GAK got 95%, DTW got 93.3%, Euclidean got 96.7%. I need 3-5 sentences explaining the differences",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude drafted an analysis. I rewrote parts of it to emphasize what I found most interesting — that Euclidean actually beats GAK on this dataset, probably because the noise level makes alignment less reliable than raw feature comparison.",
+      "student_verification": "The analysis reflects my own interpretation of the results. I added the point about PD guarantees which I understood from the paper.",
+      "confidence_level": 4
+    }
+  ],
+
+  "top_3_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "Help me code DTW — I keep getting index errors with boundary initialization",
+      "why_important": "Needed a correct DTW baseline. The boundary condition bug was subtle — initializing to inf vs 0 changes the entire behavior."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 3,
+      "prompt": "Write matplotlib code for kernel heatmaps, confusion matrices, and bar chart",
+      "why_important": "Good visualizations are required but plotting code is tedious to write from scratch. LLM handles the boilerplate efficiently."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 4,
+      "prompt": "Help me write the analysis comparing GAK, DTW, and Euclidean",
+      "why_important": "Needed a starting point for the written analysis. I rewrote the parts where my interpretation differed from Claude's generic description."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I designed the comparison experiment (GAK vs DTW vs Euclidean) myself based on the paper's Section 5. LLM helped write the DTW code, plotting code, and draft the analysis text. The experimental design and result interpretation are my own.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-06"
+  }
+}

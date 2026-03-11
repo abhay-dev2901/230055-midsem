@@ -1,0 +1,67 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "task": "Task 1.2 — Key Assumptions",
+    "submission_date": "2025-03-06"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-02",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Brainstorming what counts as an assumption vs a limitation",
+      "prompt": "I identified that the local kernel must be PD as assumption 1 for the GAK paper. I also know monotonic alignment is assumed. But I'm struggling to find a 3rd one — is the sigma parameter being appropriate an 'assumption' or just a 'hyperparameter choice'?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude argued that sigma being appropriate IS an assumption because the method's behavior fundamentally changes with sigma (converges to DTW as sigma->0, becomes trivial as sigma->inf). This is more than just hyperparameter tuning — it's a structural assumption about the data scale. I found this argument convincing.",
+      "student_verification": "Went back to Section 3.2 of the paper where Cuturi discusses the sigma->0 limit and the connection to DTW. This confirmed that sigma choice affects the mathematical properties, not just accuracy.",
+      "confidence_level": 3
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-02",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Getting help writing a concrete violation scenario for the monotonicity assumption",
+      "prompt": "For the assumption that alignments must be monotonic — what's a real-world example where this breaks? I can think of shuffled data but that seems too artificial",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude gave the example of medical procedures where steps can happen in different orders, and activity recognition where sub-activities may be reordered. I used the activity recognition example as it felt more natural to me.",
+      "student_verification": "Thought about this from my own experience — for example, in cooking, you might add salt before or after stirring. This kind of reordering violates monotonicity. Used my own reasoning in the final writeup.",
+      "confidence_level": 4
+    }
+  ],
+
+  "top_3_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "Is the sigma parameter being appropriate an 'assumption' or just a 'hyperparameter choice'?",
+      "why_important": "Distinguishing assumptions from design choices was tricky. This interaction helped me understand that sigma fundamentally governs the kernel's mathematical behavior, making it a genuine assumption."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "What's a real-world example where monotonic alignment breaks?",
+      "why_important": "I needed a concrete violation scenario that isn't trivially artificial. The real-world examples made my analysis more convincing."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I identified the first two assumptions (PD local kernel, monotonic alignment) entirely from my own reading of the paper. LLM helped me refine the third assumption and find better violation examples. All paper references were verified by me.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-06"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "student_metadata": {
+    "name": "Abhay Pratap Rana",
+    "roll_number": "230055",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "task": "Task 3.1 — Ablation Study",
+    "submission_date": "2025-03-06"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2025-03-05",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Brainstorming which two components to ablate",
+      "prompt": "I need to remove two components from GAK for an ablation study. I was thinking of (1) using a non-Gaussian local kernel. What should I replace it with? And (2) what's the second component I should remove?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude suggested replacing Gaussian with a linear clipped similarity max(0, 1-d^2/2sigma^2) for ablation 1, and replacing sum-over-alignments with max (best alignment only) for ablation 2. The second suggestion was really useful — it directly tests the paper's core claim.",
+      "student_verification": "Thought about WHY each ablation matters: ablation 1 removes PD guarantee of local kernel, ablation 2 removes the 'global' part of Global Alignment Kernel. Both are theoretically motivated.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 2,
+      "date": "2025-03-05",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the modified GAK functions for both ablations",
+      "prompt": "Write two modified versions of my gak() function: (1) gak_ablation1 that uses linear clipped kernel instead of Gaussian (2) gak_ablation2 that uses max instead of sum in the DP recursion. Keep the same structure as my original",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote both functions by modifying the original gak() code. For ablation 1 it replaced the exp() with max(0, 1-d^2/...), for ablation 2 it replaced the sum with max() in the recursion.",
+      "student_verification": "Compared the code line-by-line with my original gak() to make sure only the intended component was changed and nothing else.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 3,
+      "date": "2025-03-05",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Writing the comparison visualization and interpretation",
+      "prompt": "Write matplotlib code for: bar chart comparing full GAK vs ablation 1 vs ablation 2 accuracy, and a kernel difference heatmap. Also write the ablation confusion matrices plot",
+      "llm_response_used": "Yes",
+      "how_it_helped": "Claude wrote all the plotting code. I specified what plots I wanted and Claude generated the matplotlib calls.",
+      "student_verification": "Checked that all plots render correctly and show the right data.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 4,
+      "date": "2025-03-05",
+      "tool_name": "Claude",
+      "model": "Claude Sonnet 4.6",
+      "purpose": "Help writing the interpretation paragraphs",
+      "prompt": "Results: Full GAK 95%, Ablation 1 (linear kernel) 78.3%, Ablation 2 (max only) 90%. Help me write 5-7 sentence interpretations for each ablation",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Claude drafted interpretations. I rewrote them to connect more specifically to the paper — e.g., linking ablation 1's failure to Proposition 1 (PD requirement) and ablation 2's drop to the paper's argument that all alignments matter.",
+      "student_verification": "Made sure every claim in the interpretation is backed by either the experimental results or the paper's theory.",
+      "confidence_level": 4
+    }
+  ],
+
+  "top_3_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "What two components should I ablate from GAK?",
+      "why_important": "Choosing the RIGHT ablations is crucial. The max-vs-sum ablation was an excellent suggestion because it directly tests the paper's core contribution. I wouldn't have framed it as an 'ablation' myself."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "Write modified GAK functions for both ablations",
+      "why_important": "Getting the code modifications right is important — changing only one thing at a time while keeping everything else identical. LLM helped ensure the changes were clean."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 4,
+      "prompt": "Help write interpretations for the ablation results",
+      "why_important": "Interpreting WHY accuracy dropped requires connecting experiments to theory. Claude's draft gave me a starting point that I improved with paper-specific references."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I understood which components of GAK are theoretically important from reading the paper. LLM helped me choose specific ablations, write the modified code, generate plots, and draft interpretations. I verified the code changes were correct and rewrote the interpretations to connect to specific parts of the paper.",
+    "understanding_acknowledged": true,
+    "signature": "Abhay Pratap Rana",
+    "date": "2025-03-06"
+  }
+}
